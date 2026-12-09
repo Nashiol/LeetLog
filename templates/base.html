@@ -92,10 +92,10 @@
                         "body-md": ["Inter"]
                     },
                     "fontSize": {
-                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
-                        "display": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
-                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
-                        "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "display": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["15px", { "lineHeight": "22px", "fontWeight": "400" }],
+                        "headline-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
                         "label-mono": ["13px", { "lineHeight": "16px", "fontWeight": "500" }],
                         "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }],
                         "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
@@ -152,7 +152,7 @@
 
     {% include "sidebar.html" %}
 
-    <main id="main-content" data-sidebar-expanded="true"
+    <main id="main-content" data-sidebar-expanded="false"
         class="flex-1 ml-0 {% if request.user.is_authenticated %}md:ml-sidebar-width{% endif %} flex flex-col h-screen overflow-hidden">
         {% include "navbar.html" %}
 
@@ -166,6 +166,24 @@
         </div>
         {% endif %}
     </main>
+
+    {% if request.user.is_authenticated %}
+    <script>
+        (function () {
+            const saved = localStorage.getItem('sidebar-expanded');
+            const expanded = saved === 'true';
+            const sidebar = document.getElementById('sidebar');
+            const main = document.getElementById('main-content');
+            const icon = document.getElementById('sidebar-toggle-icon');
+            const label = document.getElementById('sidebar-toggle-label');
+
+            if (sidebar) sidebar.setAttribute('data-expanded', String(expanded));
+            if (main) main.setAttribute('data-sidebar-expanded', String(expanded));
+            if (icon) icon.textContent = expanded ? 'chevron_left' : 'chevron_right';
+            if (label) label.textContent = expanded ? 'Collapse' : 'Expand';
+        })();
+    </script>
+    {% endif %}
 
     {% block extra_js %}{% endblock %}
 </body>

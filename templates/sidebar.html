@@ -9,20 +9,21 @@
                 class="w-10 h-10 rounded-lg object-cover flex-shrink-0">
             <div class="sidebar-label">
                 <h1 class="font-display text-headline-lg text-primary tracking-tight">LeetLog</h1>
-                <p class="font-label-caps text-label-caps text-on-surface-variant uppercase mt-1">Mastering Code</p>
             </div>
         </div>
     </div>
 
     <div class="px-4 mb-6">
-        <a href="{% url 'leetcode:list' %}"
+        <a href="{% url 'leetcode:create' %}"
             class="w-full bg-primary-container text-on-primary-container hover:brightness-110 font-bold py-3 px-4 rounded-lg flex items-center justify-center gap-2 transition-all">
             <span class="material-symbols-outlined flex-shrink-0" style="font-variation-settings: 'FILL' 1;">add</span>
-            <span class="sidebar-label">Add Problem</span>
+            <span class="sidebar-label text-sm font-medium">Add LeetCode Problem</span>
         </a>
     </div>
 
     <div class="flex-1 flex flex-col gap-1 px-2 min-h-0 overflow-y-auto">
+        <p class="sidebar-section-label px-4 pt-2 pb-1 font-label-caps text-label-caps text-on-surface-variant/60 uppercase tracking-wider">Practice</p>
+
         <a href="{% url 'dashboard:dashboard' %}"
             class="flex items-center gap-3 px-4 py-3 rounded-lg transition-colors duration-200
                   {% if request.resolver_match.app_name == 'dashboard' %}border-l-[3px] border-primary text-on-surface font-bold bg-surface-container-high{% else %}text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest{% endif %}">
@@ -44,6 +45,8 @@
             <span class="sidebar-label text-sm font-medium">DSA</span>
         </a>
 
+        <p class="sidebar-section-label px-4 pt-4 pb-1 font-label-caps text-label-caps text-on-surface-variant/60 uppercase tracking-wider">Interview Prep</p>
+
         <a href="{% url 'interview_questions:list' %}"
             class="flex items-center gap-3 px-4 py-3 rounded-lg transition-colors duration-200
                   {% if request.resolver_match.app_name == 'interview_questions' %}border-l-[3px] border-primary text-on-surface font-bold bg-surface-container-high{% else %}text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest{% endif %}">
@@ -55,7 +58,7 @@
             class="flex items-center gap-3 px-4 py-3 rounded-lg transition-colors duration-200
                   {% if request.resolver_match.app_name == 'coding_questions' %}border-l-[3px] border-primary text-on-surface font-bold bg-surface-container-high{% else %}text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest{% endif %}">
             <span class="material-symbols-outlined text-[20px] flex-shrink-0">terminal</span>
-            <span class="sidebar-label text-sm font-medium">Coding Questions</span>
+            <span class="sidebar-label text-sm font-medium">Coding Challenges</span>
         </a>
 
         <a href="{% url 'system_design:list' %}"
@@ -65,18 +68,13 @@
             <span class="sidebar-label text-sm font-medium">System Design</span>
         </a>
 
+        <p class="sidebar-section-label px-4 pt-4 pb-1 font-label-caps text-label-caps text-on-surface-variant/60 uppercase tracking-wider">Career</p>
+
         <a href="{% url 'jobs:list' %}"
             class="flex items-center gap-3 px-4 py-3 rounded-lg transition-colors duration-200
                   {% if request.resolver_match.app_name == 'jobs' %}border-l-[3px] border-primary text-on-surface font-bold bg-surface-container-high{% else %}text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest{% endif %}">
             <span class="material-symbols-outlined text-[20px] flex-shrink-0">work</span>
             <span class="sidebar-label text-sm font-medium">Job Applications</span>
-        </a>
-
-        <a href="{% url 'tags:list' %}"
-            class="flex items-center gap-3 px-4 py-3 rounded-lg transition-colors duration-200
-                  {% if request.resolver_match.app_name == 'tags' %}border-l-[3px] border-primary text-on-surface font-bold bg-surface-container-high{% else %}text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest{% endif %}">
-            <span class="material-symbols-outlined text-[20px] flex-shrink-0">label</span>
-            <span class="sidebar-label text-sm font-medium">Tags</span>
         </a>
     </div>
 

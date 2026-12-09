@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}Coding Questions - LeetLog{% endblock %}
+{% block title %}Coding Challenges - LeetLog{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/coding.css' %}">
@@ -11,7 +11,7 @@
 <div class="max-w-[1200px] mx-auto space-y-6">
     <div class="flex items-center justify-between">
         <div>
-            <h2 class="font-headline-lg text-headline-lg text-on-surface mb-1">Coding Questions</h2>
+            <h2 class="font-headline-lg text-headline-lg text-on-surface mb-1">Coding Challenges</h2>
             <p class="text-on-surface-variant text-sm">Open-ended coding challenges with linked repository solutions.</p>
         </div>
         <a href="{% url 'coding_questions:create' %}"

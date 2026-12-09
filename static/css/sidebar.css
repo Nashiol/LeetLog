@@ -52,6 +52,10 @@
     display: none;
 }
 
+#sidebar[data-expanded="false"] .sidebar-section-label {
+    display: none !important;
+}
+
 #main-content {
     transition: margin-left 0.2s ease;
 }

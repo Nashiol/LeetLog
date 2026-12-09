@@ -1,15 +1,19 @@
 {% load static %}
 <!DOCTYPE html>
 <html class="dark" lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}LeetLog{% endblock %}</title>
-    <link rel="icon" type="image/jpg" href="{% static 'images/logo.jpg' %}">
+    <link rel="icon" type="image/jpg" href="{% static 'images/new_logo.png' %}">
     <link href="https://fonts.googleapis.com" rel="preconnect">
     <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
     <script src="https://cdn.tailwindcss.com?plugins=container-queries"></script>
     <script>
         tailwind.config = {
@@ -88,13 +92,13 @@
                         "body-md": ["Inter"]
                     },
                     "fontSize": {
-                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
-                        "display": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
-                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
-                        "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
-                        "label-mono": ["13px", {"lineHeight": "16px", "fontWeight": "500"}],
-                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
-                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "display": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-mono": ["13px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
                     }
                 }
             }
@@ -105,32 +109,51 @@
             background-color: #0F0F0F;
             color: #ece1d1;
         }
+
         .hud-card {
             background-color: #1A1A1A;
             border: 1px solid #2A2A2A;
         }
+
         .btn-primary {
             background-color: #EAB308;
             color: #0F0F0F;
         }
+
         .text-yellow-accent {
             color: #EAB308;
         }
-        ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: #3a3429; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #4f4633; }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #3a3429;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4f4633;
+        }
     </style>
     <link rel="stylesheet" href="{% static 'css/notes.css' %}">
     <link rel="stylesheet" href="{% static 'css/navbar.css' %}">
     <link rel="stylesheet" href="{% static 'css/sidebar.css' %}">
     {% block extra_css %}{% endblock %}
 </head>
+
 <body class="antialiased min-h-screen overflow-hidden">
 
     {% include "sidebar.html" %}
 
-    <main id="main-content" data-sidebar-expanded="true" class="flex-1 ml-0 {% if request.user.is_authenticated %}md:ml-sidebar-width{% endif %} flex flex-col h-screen overflow-hidden">
+    <main id="main-content" data-sidebar-expanded="true"
+        class="flex-1 ml-0 {% if request.user.is_authenticated %}md:ml-sidebar-width{% endif %} flex flex-col h-screen overflow-hidden">
         {% include "navbar.html" %}
 
         {% if request.user.is_authenticated %}
@@ -146,4 +169,5 @@
 
     {% block extra_js %}{% endblock %}
 </body>
+
 </html>

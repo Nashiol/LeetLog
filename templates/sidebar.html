@@ -1,14 +1,14 @@
 {% load static %}
 
 {% if request.user.is_authenticated %}
-<nav id="sidebar" data-expanded="true"
+<nav id="sidebar" data-expanded="false"
     class="hidden md:flex flex-col h-screen w-sidebar-width fixed left-0 top-0 overflow-y-auto bg-surface-container-low border-r border-outline-variant z-40">
     <div class="px-6 py-8">
         <div class="flex items-center gap-3">
             <img src="{% static 'images/new_logo.png' %}" alt="LeetLog"
                 class="w-10 h-10 rounded-lg object-cover flex-shrink-0">
             <div class="sidebar-label">
-                <h1 class="font-display text-display text-primary text-2xl tracking-tight">LeetLog</h1>
+                <h1 class="font-display text-headline-lg text-primary tracking-tight">LeetLog</h1>
                 <p class="font-label-caps text-label-caps text-on-surface-variant uppercase mt-1">Mastering Code</p>
             </div>
         </div>
@@ -27,56 +27,56 @@
             class="flex items-center gap-3 px-4 py-3 rounded-lg transition-colors duration-200
                   {% if request.resolver_match.app_name == 'dashboard' %}border-l-[3px] border-primary text-on-surface font-bold bg-surface-container-high{% else %}text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest{% endif %}">
             <span class="material-symbols-outlined text-[20px] flex-shrink-0">dashboard</span>
-            <span class="sidebar-label font-headline-md text-headline-md text-sm">Dashboard</span>
+            <span class="sidebar-label text-sm font-medium">Dashboard</span>
         </a>
 
         <a href="{% url 'leetcode:list' %}"
             class="flex items-center gap-3 px-4 py-3 rounded-lg transition-colors duration-200
                   {% if request.resolver_match.app_name == 'leetcode' %}border-l-[3px] border-primary text-on-surface font-bold bg-surface-container-high{% else %}text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest{% endif %}">
             <span class="material-symbols-outlined text-[20px] flex-shrink-0">code</span>
-            <span class="sidebar-label font-headline-md text-headline-md text-sm">LeetCode</span>
+            <span class="sidebar-label text-sm font-medium">LeetCode</span>
         </a>
 
         <a href="{% url 'dsa:list' %}"
             class="flex items-center gap-3 px-4 py-3 rounded-lg transition-colors duration-200
                   {% if request.resolver_match.app_name == 'dsa' %}border-l-[3px] border-primary text-on-surface font-bold bg-surface-container-high{% else %}text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest{% endif %}">
             <span class="material-symbols-outlined text-[20px] flex-shrink-0">account_tree</span>
-            <span class="sidebar-label font-headline-md text-headline-md text-sm">DSA</span>
+            <span class="sidebar-label text-sm font-medium">DSA</span>
         </a>
 
         <a href="{% url 'interview_questions:list' %}"
             class="flex items-center gap-3 px-4 py-3 rounded-lg transition-colors duration-200
                   {% if request.resolver_match.app_name == 'interview_questions' %}border-l-[3px] border-primary text-on-surface font-bold bg-surface-container-high{% else %}text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest{% endif %}">
             <span class="material-symbols-outlined text-[20px] flex-shrink-0">question_answer</span>
-            <span class="sidebar-label font-headline-md text-headline-md text-sm">Interview Questions</span>
+            <span class="sidebar-label text-sm font-medium">Interview Questions</span>
         </a>
 
         <a href="{% url 'coding_questions:list' %}"
             class="flex items-center gap-3 px-4 py-3 rounded-lg transition-colors duration-200
                   {% if request.resolver_match.app_name == 'coding_questions' %}border-l-[3px] border-primary text-on-surface font-bold bg-surface-container-high{% else %}text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest{% endif %}">
             <span class="material-symbols-outlined text-[20px] flex-shrink-0">terminal</span>
-            <span class="sidebar-label font-headline-md text-headline-md text-sm">Coding Questions</span>
+            <span class="sidebar-label text-sm font-medium">Coding Questions</span>
         </a>
 
         <a href="{% url 'system_design:list' %}"
             class="flex items-center gap-3 px-4 py-3 rounded-lg transition-colors duration-200
                   {% if request.resolver_match.app_name == 'system_design' %}border-l-[3px] border-primary text-on-surface font-bold bg-surface-container-high{% else %}text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest{% endif %}">
             <span class="material-symbols-outlined text-[20px] flex-shrink-0">schema</span>
-            <span class="sidebar-label font-headline-md text-headline-md text-sm">System Design</span>
+            <span class="sidebar-label text-sm font-medium">System Design</span>
         </a>
 
         <a href="{% url 'jobs:list' %}"
             class="flex items-center gap-3 px-4 py-3 rounded-lg transition-colors duration-200
                   {% if request.resolver_match.app_name == 'jobs' %}border-l-[3px] border-primary text-on-surface font-bold bg-surface-container-high{% else %}text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest{% endif %}">
             <span class="material-symbols-outlined text-[20px] flex-shrink-0">work</span>
-            <span class="sidebar-label font-headline-md text-headline-md text-sm">Job Applications</span>
+            <span class="sidebar-label text-sm font-medium">Job Applications</span>
         </a>
 
         <a href="{% url 'tags:list' %}"
             class="flex items-center gap-3 px-4 py-3 rounded-lg transition-colors duration-200
                   {% if request.resolver_match.app_name == 'tags' %}border-l-[3px] border-primary text-on-surface font-bold bg-surface-container-high{% else %}text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest{% endif %}">
             <span class="material-symbols-outlined text-[20px] flex-shrink-0">label</span>
-            <span class="sidebar-label font-headline-md text-headline-md text-sm">Tags</span>
+            <span class="sidebar-label text-sm font-medium">Tags</span>
         </a>
     </div>
 
@@ -84,51 +84,58 @@
         <button onclick="toggleSidebar()"
             class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-colors duration-200 rounded-lg w-full">
             <span id="sidebar-toggle-icon"
-                class="material-symbols-outlined text-[20px] flex-shrink-0">chevron_left</span>
-            <span class="sidebar-label font-headline-md text-headline-md text-sm">Collapse</span>
+                class="material-symbols-outlined text-[20px] flex-shrink-0">chevron_right</span>
+            <span id="sidebar-toggle-label" class="sidebar-label text-sm font-medium">Expand</span>
         </button>
         <a href="{% url 'dashboard:settings' %}"
             class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-colors duration-200 rounded-lg">
             <span class="material-symbols-outlined text-[20px] flex-shrink-0">settings</span>
-            <span class="sidebar-label font-headline-md text-headline-md text-sm">Settings</span>
+            <span class="sidebar-label text-sm font-medium">Settings</span>
         </a>
         <form method="post" action="{% url 'users:logout' %}">
             {% csrf_token %}
             <button type="submit"
                 class="w-full flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-colors duration-200 rounded-lg">
                 <span class="material-symbols-outlined text-[20px] flex-shrink-0">logout</span>
-                <span class="sidebar-label font-headline-md text-headline-md text-sm">Logout</span>
+                <span class="sidebar-label text-sm font-medium">Logout</span>
             </button>
         </form>
     </div>
 </nav>
 
 <script>
-    function toggleSidebar() {
+    function applySidebarState(expanded) {
         const sidebar = document.getElementById('sidebar');
         const main = document.getElementById('main-content');
         const icon = document.getElementById('sidebar-toggle-icon');
+        const label = document.getElementById('sidebar-toggle-label');
+
+        if (sidebar) sidebar.setAttribute('data-expanded', String(expanded));
+        if (main) main.setAttribute('data-sidebar-expanded', String(expanded));
+        if (icon) icon.textContent = expanded ? 'chevron_left' : 'chevron_right';
+        if (label) label.textContent = expanded ? 'Collapse' : 'Expand';
+    }
+
+    function toggleSidebar() {
+        const sidebar = document.getElementById('sidebar');
+        if (!sidebar) return;
         const expanded = sidebar.getAttribute('data-expanded') === 'true';
         const newState = !expanded;
-
-        sidebar.setAttribute('data-expanded', String(newState));
-        main.setAttribute('data-sidebar-expanded', String(newState));
-        icon.textContent = newState ? 'chevron_left' : 'chevron_right';
+        applySidebarState(newState);
         localStorage.setItem('sidebar-expanded', String(newState));
     }
 
-    document.addEventListener('DOMContentLoaded', function () {
+    (function () {
         const saved = localStorage.getItem('sidebar-expanded');
-        if (saved !== null) {
-            const expanded = saved === 'true';
-            const sidebar = document.getElementById('sidebar');
-            const main = document.getElementById('main-content');
-            const icon = document.getElementById('sidebar-toggle-icon');
-            sidebar.setAttribute('data-expanded', String(expanded));
-            main.setAttribute('data-sidebar-expanded', String(expanded));
-            icon.textContent = expanded ? 'chevron_left' : 'chevron_right';
+        const expanded = saved === 'true';
+        applySidebarState(expanded);
+
+        if (!document.getElementById('main-content')) {
+            document.addEventListener('DOMContentLoaded', function () {
+                applySidebarState(expanded);
+            });
         }
-    });
+    })();
 </script>
 
 {% endif %}
